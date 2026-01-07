@@ -2,6 +2,9 @@ let playerScore = 0;
 let computerScore = 0;
 
 const choices = document.querySelectorAll('.choice');
+const msg=document.querySelector('#msg');
+const userScoreSpan=document.querySelector('#player-score');
+const compScoreSpan=document.querySelector('#computer-score');
 
 
 const genCompChoice=()=>{
@@ -10,12 +13,21 @@ const genCompChoice=()=>{
    return options[randIdx];
 }
 const drawGame=()=>{
-    console.log('Game is a draw');
+    msg.innerText='Game is a draw';
+    msg.style.backgroundColor='lightgray';
 }
+const showWinner=(playerWin)=>{
+    if (playerWin){
+        msg.innerText='YOU WIN!';
+        msg.style.backgroundColor='lightgreen';
+    }
+    else{
+        msg.innerText='YOU LOSE!';
+        msg.style.backgroundColor='lightcoral';
+    }
+};
 const playGame=(playerChoice)=>{
-    console.log('player choice =',playerChoice)
     const computerChoice=genCompChoice();
-    console.log('computer choice =',computerChoice)
     if(playerChoice===computerChoice){
         drawGame();
     }
@@ -25,11 +37,14 @@ const playGame=(playerChoice)=>{
         (playerChoice==='scissors' && computerChoice==='paper')
     ){
         playerScore++;
-        console.log('Player wins this round');
+        userScoreSpan.innerText=playerScore;
+        showWinner(true);
+
     }
     else{
         computerScore++;
-        console.log('Computer wins this round');
+        compScoreSpan.innerText=computerScore;
+        showWinner(false);
     } 
 }
 
