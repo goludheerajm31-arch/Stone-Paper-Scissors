@@ -19,11 +19,11 @@ const drawGame=()=>{
 const showWinner=(playerWin)=>{
     if (playerWin){
         msg.innerText='YOU WIN!';
-        msg.style.backgroundColor='lightgreen';
+        msg.style.backgroundColor='#34C759';
     }
     else{
         msg.innerText='YOU LOSE!';
-        msg.style.backgroundColor='lightcoral';
+        msg.style.backgroundColor='#FF3B30';
     }
 };
 const playGame=(playerChoice)=>{
